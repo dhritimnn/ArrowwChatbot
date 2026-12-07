@@ -9,6 +9,12 @@ const promptTextarea = document.querySelector("#promptTextarea");
 let chatHistory = [];
 
 promptBtn.addEventListener("click", main);
+document.addEventListener("keydown", (event)=>{
+    if (!event.shiftKey && (event.key == "Enter")){
+        event.preventDefault()
+        main();
+    }
+});
 
 async function main() {
     const query = promptTextarea.value;
@@ -17,7 +23,7 @@ async function main() {
 
     chatHero.style.display = "none";
     chatContent.insertAdjacentHTML('beforeend', `<div class="right">${marked.parse(query)}</div>`);
-    promptTextarea.value = "";
+    
 
     chatHistory.push({ role: 'user', content: query });
 
@@ -32,4 +38,5 @@ async function main() {
         chatHistory.pop();
         chatContent.insertAdjacentHTML('beforeend', `<div class="left error">Error: ${error.message}</div>`);
     }
+    promptTextarea.value = "";
 }
