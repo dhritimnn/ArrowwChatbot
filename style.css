@@ -1,0 +1,227 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+
+:root {
+    --color-1: #3368a0;
+    --color-2: #66a3bf;
+    --color-3: #c5cce3;
+    --color-4: #f2efe7;
+}
+
+::selection {
+    background-color: #3b2d7e;
+    color: #a8a5b0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    font-family: "Outfit", sans-serif;
+    background: linear-gradient(#0f0e13, #1f1d2c);
+}
+
+.blob-outercontainer {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    margin: auto;
+    height: 100%;
+    width: 100%;
+}
+
+.blob-innercontainer {
+    border-radius: 99999px;
+    margin: auto;
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    background: #fff;
+    min-width: 1000px;
+    filter: blur(100px);
+    overflow: hidden;
+    transform: scale(0.6);
+    opacity: 0.7;
+    animation: blobanimation 16s ease infinite forwards ;
+
+    
+}
+.blob {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    margin: auto;
+    background: conic-gradient(
+        from 0deg,
+        #312c4e,
+        #66a3bf,
+        #66a3bf,
+        #c8dfdb,
+        #c8dfdb,
+        #3368a0,
+        #3368a0,
+        #3c3856
+    );
+    
+}
+
+#navbar {
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.2rem;
+    position: fixed;
+    inset: 1rem 1rem auto 1rem;
+    border-radius: 0.5rem;
+}
+
+#navbar :first-child {
+    padding: 0.6rem 1.6rem;
+    font-size: 1.15rem;
+    border-radius: 200px;
+    /* border: solid 0.1rem var(--color-4); */
+    box-shadow: 0 0 .1rem .1rem #ffffff70;
+    background: #ffffff20;
+    color: var(--color-4);
+    backdrop-filter: blur(20px);
+}
+
+#content {
+    position: relative;
+    width: 60%;
+    height: 100%;
+    padding: 5rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* background: var(--color-1); */
+    box-sizing: border-box;
+    overflow: scroll;
+    scrollbar-width: none;
+}
+
+#hero {
+    height: 90%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+}
+
+#logo {
+    width: 7rem;
+}
+#hero :first-child {
+    font-size: 3rem;
+    color: white;
+}
+#hero :last-child {
+    font-size: 1rem;
+    color: white;
+}
+
+#promptSection {
+    position: fixed;
+    inset: auto auto 1rem auto;
+    width: 70%;
+    display: flex;
+    align-items: flex-end;
+    gap: 0.3rem;
+    background: #cbcee1;
+    box-shadow: 0 2rem 1rem 0.5rem #00000090;
+    border-radius: 28px;
+
+    box-sizing: border-box;
+}
+#promptSection > textarea {
+    flex: 1;
+    max-width: calc(100% - 5rem);
+    max-height: 70vh;
+    font-size: 1rem;
+    font-family: "Outfit", sans-serif;
+    resize: none;
+    field-sizing: content;
+    color: black;
+    background: none;
+    box-sizing: border-box;
+    padding: 1rem 2rem;
+    border: none;
+    outline: none;
+}
+
+#promptSection > button {
+    width: 5rem;
+    box-sizing: border-box;
+    height: 3rem;
+    margin: 0 2.5px 2px 0;
+    font-size: 1rem;
+    border-radius: 200px;
+    border: none;
+    outline: none;
+    color: white;
+    background: #43435b;
+}
+.right,
+.left {
+    max-width: 24rem;
+    padding: 0.7rem 1.3rem;
+    margin: 0.5rem 1.5rem;
+    border-radius: 1rem;
+}
+.right {
+    align-self: flex-end;
+    background: var(--color-3);
+}
+
+.left {
+    align-self: flex-start;
+    background: #ffffff80;
+    backdrop-filter: blur(20);
+}
+
+@media (max-width: 700px) {
+    #navbar {
+        padding: 0.1rem;
+    }
+    #navbar :first-child {
+        flex: 1;
+        text-align: center;
+    }
+    #content {
+        width: 100%;
+    }
+    #promptSection {
+        width: 90%;
+    }
+    #logo {
+        width: 4rem;
+    }
+    #hero :first-child {
+        font-size: 2rem;
+    }
+    #hero :last-child {
+    font-size: .7rem;
+    color: white;
+}
+}
+
+@keyframes blobanimation {
+    0% {
+        transform:  translate(5rem, 5rem);
+    }
+    50% {
+        transform: scaleX(2) translate(15rem, -15rem);
+    }
+    100% {
+        transform: translate(5rem, 5rem);
+    }
+    
+}
